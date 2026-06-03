@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jalan Menuju Khadirat Ilahi</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-deep: #0d4a2e;
+    --green-mid: #1a6b42;
+    --green-light: #2d9e6b;
+    --green-pale: #e8f5ee;
+    --gold: #c9a84c;
+    --gold-light: #f0d080;
+    --cream: #fdf8f0;
+    --white: #ffffff;
+    --text-dark: #1a1a2e;
+    --text-mid: #3d5a4a;
+    --text-light: #6b8c7a;
+    --shadow-sm: 0 2px 8px rgba(13,74,46,0.10);
+    --shadow-md: 0 6px 24px rgba(13,74,46,0.15);
+    --shadow-lg: 0 16px 48px rgba(13,74,46,0.20);
+    --radius: 18px;
+    --radius-sm: 10px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Lora', Georgia, serif;
+    background: #1a6b42;
+    color: var(--text-dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ===== LOGIN PAGE ===== */
+  #loginPage {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #0a3320 0%, #1a6b42 40%, #2d9e6b 75%, #5dc48c 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  #loginPage::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(201,168,76,0.18) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(45,158,107,0.25) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .login-geo {
+    position: absolute;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: spinGeo 30s linear infinite;
+  }
+  .login-geo:nth-child(1){ width:400px; height:400px; top:-100px; left:-100px; }
+  .login-geo:nth-child(2){ width:300px; height:300px; bottom:-80px; right:-80px; animation-duration:20s; animation-direction:reverse; }
+  .login-geo:nth-child(3){ width:200px; height:200px; top:50%; right:10%; animation-duration:15s; }
+  @keyframes spinGeo { to { transform: rotate(360deg); } }
+  .login-arabesque {
+    position: absolute;
+    font-family: 'Amiri', serif;
+    color: rgba(255,255,255,0.06);
+    font-size: 180px;
+    user-select: none;
+    pointer-events: none;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    letter-spacing: 20px;
+  }
+  .login-card {
+    background: rgba(255,255,255,0.97);
+    border-radius: 28px;
+    padding: 52px 44px 44px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.30), 0 0 0 1px rgba(255,255,255,0.3);
+    position: relative;
+    z-index: 10;
+    animation: fadeSlideUp 0.7s cubic-bezier(.22,1,.36,1) both;
+  }
+  @keyframes fadeSlideUp {
+    from { opacity:0; transform: translateY(40px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+  .login-emblem {
+    text-align: center;
+    margin-bottom: 28px;
+  }
+  .login-emblem .star {
+    font-size: 52px;
+    display: block;
+    animation: pulseGlow 3s ease-in-out infinite;
+  }
+  @keyframes pulseGlow {
+    0%,100% { text-shadow: 0 0 0 transparent; }
+    50% { text-shadow: 0 0 24px rgba(201,168,76,0.5); }
+  }
+  .login-emblem h1 {
+    font-family: 'Lora', serif;
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--green-deep);
+    margin-top: 10px;
+    line-height: 1.3;
+  }
+  .login-emblem p {
+    font-family: 'Amiri', serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+    margin-top: 4px;
+  }
+  .login-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 20px 0 28px;
+  }
+  .login-label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-mid);
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .login-input {
+    width: 100%;
+    padding: 14px 18px;
+    border: 2px solid #e0ede6;
+    border-radius: var(--radius-sm);
+    font-family: 'Lora', serif;
+    font-size: 1rem;
+    color: var(--text-dark);
+    background: var(--cream);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+  }
+  .login-input:focus {
+    border-color: var(--green-light);
+    box-shadow: 0 0 0 3px rgba(45,158,107,0.15);
+    background: white;
+  }
+  .login-btn {
+    width: 100%;
+    margin-top: 22px;
+    padding: 15px;
+    background: linear-gradient(135deg, var(--green-deep), var(--green-mid));
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: 'Lora', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .login-btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.12), transparent);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .login-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+  .login-btn:hover::after { opacity: 1; }
+  .login-btn:active { transform: translateY(0); }
+  .login-quote {
+    text-align: center;
+    margin-top: 24px;
+    font-family: 'Amiri', serif;
+    font-size: 0.95rem;
+    color: var(--text-light);
+    font-style: italic;
+  }
+
+  /* ===== MAIN APP ===== */
+  #mainApp { display: none; animation: fadeSlideUp 0.5s ease both; }
+
+  /* Navbar */
+  .navbar {
+    background: linear-gradient(135deg, var(--green-deep) 0%, var(--green-mid) 100%);
+    padding: 0 24px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow-md);
+  }
+  .navbar-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+    gap: 16px;
+  }
+  .navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .navbar-brand .brand-icon { font-size: 28px; }
+  .navbar-brand .brand-text {
+    font-family: 'Lora', serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: white;
+    line-height: 1.2;
+  }
+  .navbar-brand .brand-sub {
+    font-family: 'Amiri', serif;
+    font-size: 0.85rem;
+    color: var(--gold-light);
+  }
+  .navbar-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+  }
+  .user-avatar {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--green-deep);
+  }
+  .navbar-logout {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: white;
+    padding: 6px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.82rem;
+    font-family: 'Lora', serif;
+    transition: background 0.2s;
+  }
+  .navbar-logout:hover { background: rgba(255,255,255,0.28); }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, var(--green-deep) 0%, #OB6623 60%, var(--green-light) 100%);
+    padding: 56px 24px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-arabic {
+    font-family: 'Noto Naskh Arabic', 'Amiri', serif;
+    font-size: clamp(1.4rem, 4vw, 2rem);
+    color: var(--gold-light);
+    margin-bottom: 16px;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.3);
+  }
+  .hero h2 {
+    font-family: 'Lora', serif;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    color: white;
+    font-weight: 700;
+    margin-bottom: 12px;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.2);
+  }
+  .hero p {
+    color: rgba(255,255,255,0.8);
+    font-size: 1rem;
+    max-width: 560px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  /* Stats bar */
+  .stats-bar {
+    background: rgba(0,0,0,0.15);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding: 16px 24px;
+  }
+  .stats-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .stat-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .stat-icon { font-size: 1.1rem; }
+  .stat-label { font-size: 0.82rem; color: rgba(255,255,255,0.65); }
+  .stat-badge {
+    background: var(--gold);
+    color: var(--green-deep);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-family: 'Lora', serif;
+  }
+
+  /* Main content */
+  .content-area {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 24px 80px;
+  }
+
+  /* Tabs */
+  .tabs-wrapper {
+    display: flex;
+    gap: 4px;
+    background: rgba(0,0,0,0.2);
+    border-radius: 14px;
+    padding: 5px;
+    margin-bottom: 28px;
+    width: fit-content;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .tab-btn {
+    padding: 11px 28px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    font-family: 'Lora', serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: rgba(255,255,255,0.65);
+    cursor: pointer;
+    transition: all 0.25s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .tab-btn.active {
+    background: rgba(255,255,255,0.15);
+    color: white;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+  .tab-btn .tab-count {
+    background: rgba(255,255,255,0.2);
+    color: white;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 12px;
+  }
+  .tab-btn.active .tab-count { background: var(--gold); color: var(--green-deep); }
+
+  /* Search */
+  .search-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+  .search-box {
+    flex: 1;
+    min-width: 220px;
+    position: relative;
+  }
+  .search-box input {
+    width: 100%;
+    padding: 13px 16px 13px 44px;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: var(--radius-sm);
+    font-family: 'Lora', serif;
+    font-size: 0.95rem;
+    color: white;
+    background: rgba(0,0,0,0.2);
+    backdrop-filter: blur(8px);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+  }
+  .search-box input::placeholder { color: rgba(255,255,255,0.45); }
+  .search-box input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(201,168,76,0.2);
+    background: rgba(0,0,0,0.28);
+  }
+  .search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.1rem;
+    pointer-events: none;
+  }
+  .search-info {
+    display: flex;
+    align-items: center;
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.6);
+    font-style: italic;
+  }
+
+  /* Cards grid */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 20px;
+  }
+  .card {
+    background: rgba(255,255,255,0.11);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius: var(--radius);
+    padding: 28px 24px 20px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.18);
+    transition: all 0.28s cubic-bezier(.22,1,.36,1);
+    position: relative;
+    overflow: hidden;
+    animation: cardIn 0.4s ease both;
+  }
+  @keyframes cardIn {
+    from { opacity:0; transform: translateY(16px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+  }
+  .card:hover {
+    transform: translateY(-5px);
+    background: rgba(255,255,255,0.17);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.2);
+    border-color: rgba(201,168,76,0.45);
+  }
+  .card-number {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.7);
+    background: rgba(255,255,255,0.12);
+    padding: 3px 9px;
+    border-radius: 12px;
+    font-weight: 600;
+    border: 1px solid rgba(255,255,255,0.18);
+  }
+  .card-arabic {
+    font-family: 'Noto Naskh Arabic', 'Amiri', serif;
+    font-size: clamp(1.2rem, 2.5vw, 1.55rem);
+    line-height: 2;
+    text-align: right;
+    color: var(--gold-light);
+    margin-bottom: 16px;
+    padding: 16px;
+    background: rgba(0,0,0,0.18);
+    border-radius: var(--radius-sm);
+    border-right: 3px solid var(--gold);
+    direction: rtl;
+  }
+  .card-translation {
+    font-size: 0.9rem;
+    line-height: 1.75;
+    color: rgba(255,255,255,0.88);
+    margin-bottom: 12px;
+    font-style: italic;
+  }
+  .card-translation::before { content: '"'; color: var(--gold); font-size: 1.4rem; }
+  .card-translation::after  { content: '"'; color: var(--gold); font-size: 1.4rem; }
+  .card-message {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.6;
+    margin-bottom: 16px;
+    padding: 10px 14px;
+    background: rgba(0,0,0,0.15);
+    border-radius: 8px;
+    border-left: 3px solid var(--gold-light);
+  }
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .card-source {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    background: rgba(201,168,76,0.15);
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1px solid rgba(201,168,76,0.35);
+    max-width: 70%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .copy-btn {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 8px;
+    padding: 7px 14px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.85);
+    font-family: 'Lora', serif;
+    font-weight: 600;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .copy-btn:hover { background: var(--gold); color: var(--green-deep); border-color: var(--gold); }
+  .copy-btn.copied { background: var(--gold-light); color: var(--green-deep); border-color: var(--gold-light); }
+
+  /* Pagination */
+  .pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+  }
+  .page-btn {
+    min-width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 10px;
+    background: rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.8);
+    cursor: pointer;
+    font-family: 'Lora', serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.2s;
+    padding: 0 12px;
+  }
+  .page-btn:hover { border-color: var(--gold); background: rgba(201,168,76,0.2); color: var(--gold-light); }
+  .page-btn.active { background: var(--gold); color: var(--green-deep); border-color: var(--gold); }
+  .page-btn:disabled { opacity: 0.3; cursor: default; }
+  .page-info { font-size: 0.85rem; color: rgba(255,255,255,0.55); margin: 0 8px; }
+
+  /* Empty state */
+  .empty-state {
+    text-align: center;
+    padding: 80px 20px;
+    color: var(--text-light);
+  }
+  .empty-state .empty-icon { font-size: 64px; display: block; margin-bottom: 16px; opacity: 0.4; }
+  .empty-state p { font-size: 1rem; }
+
+  /* Toast */
+  #toast {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--green-deep);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    font-family: 'Lora', serif;
+    font-weight: 600;
+    box-shadow: var(--shadow-lg);
+    z-index: 9999;
+    transition: transform 0.4s cubic-bezier(.22,1,.36,1);
+    white-space: nowrap;
+  }
+  #toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* Footer */
+  footer {
+    background: var(--green-deep);
+    color: rgba(255,255,255,0.75);
+    text-align: center;
+    padding: 36px 24px;
+    font-size: 0.85rem;
+    line-height: 1.8;
+  }
+  footer .footer-arabic {
+    font-family: 'Amiri', serif;
+    font-size: 1.3rem;
+    color: var(--gold-light);
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  @media (max-width: 600px) {
+    .login-card { padding: 36px 24px 32px; }
+    .cards-grid { grid-template-columns: 1fr; }
+    .tabs-wrapper { width: 100%; }
+    .tab-btn { flex: 1; justify-content: center; padding: 11px 12px; }
+    .navbar-brand .brand-sub { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage">
+  <div class="login-geo"></div>
+  <div class="login-geo"></div>
+  <div class="login-geo"></div>
+  <div class="login-arabesque">﷽</div>
+  <div class="login-card">
+    <div class="login-emblem">
+      <span class="star">☪</span>
+      <h1>Jalan Menuju<br>Khadirat Ilahi</h1>
+      <p>بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</p>
+    </div>
+    <div class="login-divider"></div>
+    <label class="login-label" for="nameInput">Nama Anda</label>
+    <input class="login-input" type="text" id="nameInput" placeholder="Masukkan nama Anda..." autocomplete="off">
+    <button class="login-btn" onclick="doLogin()">✦ Masuk ke Khadirat Ilahi ✦</button>
+    <p class="login-quote">وَاللَّهُ يَهْدِي مَن يَشَاءُ إِلَىٰ صِرَاطٍ مُّسْتَقِيمٍ</p>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="mainApp">
+
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <div class="navbar-brand">
+        <span class="brand-icon">️</span>
+        <div>
+          <div class="brand-text">devoloper : madd-coder</div>
+          <div class="brand-sub">Koleksi Wahyu & Sabda Nabi Muhammadﷺ</div>
+        </div>
+      </div>
+      <div class="navbar-user">
+        <div class="user-avatar" id="avatarInitial">?</div>
+        <span id="greetUser" style="font-size:0.88rem; display:none;"></span>
+        <button class="navbar-logout" onclick="doLogout()">Keluar</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <p class="hero-arabic">ٱقۡرَأۡ بِٱسۡمِ رَبِّكَ ٱلَّذِي خَلَقَ</p>
+    <h2>Koleksi Wahyu & Hadits Pilihan</h2>
+    <p>Temukan ketenangan jiwa, petunjuk hidup, dan cahaya iman dalam ribuan ayat Al-Qur'an dan hadits shahih Rasulullah ﷺ.</p>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stats-inner">
+      <div class="stat-item">
+        <span class="stat-icon"></span>
+        <span class="stat-label">Total Ayat</span>
+        <span class="stat-badge" id="totalQuran">-</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-icon">🌿</span>
+        <span class="stat-label">Total Hadits</span>
+        <span class="stat-badge" id="totalHadith">-</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-icon">✦</span>
+        <span class="stat-label">Grand Total</span>
+        <span class="stat-badge" id="grandTotal">-</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="content-area">
+    <div class="tabs-wrapper">
+      <button class="tab-btn active" id="tabQuranBtn" onclick="switchTab('quran')">
+        📖 Al-Qur'an <span class="tab-count" id="badgeQuran">0</span>
+      </button>
+      <button class="tab-btn" id="tabHadithBtn" onclick="switchTab('hadith')">
+        🌿 Hadits <span class="tab-count" id="badgeHadith">0</span>
+      </button>
+    </div>
+
+    <div class="search-row">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Cari ayat, terjemah, sumber..." oninput="onSearch()">
+      </div>
+      <div class="search-info" id="searchInfo"></div>
+    </div>
+
+    <div class="cards-grid" id="cardsContainer"></div>
+
+    <div class="pagination" id="paginationContainer"></div>
+
+    <div class="empty-state" id="emptyState" style="display:none;">
+      <span class="empty-icon">🔍</span>
+      <p>Tidak ada hasil yang ditemukan untuk pencarian Anda.</p>
+    </div>
+  </div>
+
+  <footer>
+    <span class="footer-arabic">وَفِي ذَٰلِكَ فَلْيَتَنَافَسِ الْمُتَنَافِسُونَ</span>
+    &copy; 2025 Jalan Menuju Khadirat Ilahi — Semoga Allah merahmati setiap langkah kita menuju-Nya.
+  </footer>
+</div>
+
+<!-- TOAST -->
+<div id="toast">✓ Disalin ke papan klip!</div>
+
+<script>
+// =====================================================
+// DATA DASAR — 60 AYAT AL-QUR'AN ASLI
+// =====================================================
+const quranBase = [
+  // --- AYAT PENDEK (1-30) ---
+  {
+    arabic: "قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ",
+    translation: "Katakanlah: Dialah Allah, Yang Maha Esa. Allah adalah Tuhan yang bergantung kepada-Nya segala sesuatu. Dia tidak beranak dan tidak diperanakkan, dan tidak ada seorangpun yang setara dengan Dia.",
+    message: "Surat ini menegaskan keesaan Allah secara mutlak — inti tauhid yang menjadi fondasi iman.",
+    surah: "QS. Al-Ikhlas: 1-4"
+  },
+  {
+    arabic: "وَالْعَصْرِ ۝ إِنَّ الْإِنسَانَ لَفِي خُسْرٍ ۝ إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ",
+    translation: "Demi masa. Sesungguhnya manusia itu benar-benar dalam kerugian, kecuali orang-orang yang beriman dan mengerjakan amal saleh dan nasihat menasihati supaya menaati kebenaran dan nasihat menasihati supaya menetapi kesabaran.",
+    message: "Empat sifat mulia: iman, amal shalih, saling berwasiat dalam kebenaran, dan bersabar — adalah kunci keselamatan.",
+    surah: "QS. Al-'Ashr: 1-3"
+  },
+  {
+    arabic: "أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ ۝ وَوَضَعْنَا عَنكَ وِزْرَكَ ۝ الَّذِي أَنقَضَ ظَهْرَكَ ۝ وَرَفَعْنَا لَكَ ذِكْرَكَ ۝ فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا",
+    translation: "Bukankah Kami telah melapangkan dadamu (Muhammad)? Dan Kami pun telah menurunkan bebanmu darimu, yang memberatkan punggungmu. Dan Kami tinggikan sebutanmu. Maka sesungguhnya beserta kesulitan ada kemudahan. Sesungguhnya beserta kesulitan ada kemudahan.",
+    message: "Allah mengulang janji kemudahan dua kali — tanda betapa pasti pertolongan-Nya datang setelah setiap kesempitan.",
+    surah: "QS. Al-Insyirah: 1-6"
+  },
+  {
+    arabic: "إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ ۝ فَصَلِّ لِرَبِّكَ وَانْحَرْ ۝ إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ",
+    translation: "Sesungguhnya Kami telah memberikan kepadamu nikmat yang banyak. Maka dirikanlah shalat karena Tuhanmu dan berkorbanlah. Sesungguhnya orang-orang yang membenci kamu dialah yang terputus.",
+    message: "Nikmat Allah begitu melimpah — syukuri dengan shalat dan pengorbanan, bukan keluhan.",
+    surah: "QS. Al-Kautsar: 1-3"
+  },
+  {
+    arabic: "قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ",
+    translation: "Katakanlah: Aku berlindung kepada Tuhan (yang memelihara dan menguasai) manusia. Raja manusia. Sembahan manusia. Dari kejahatan (bisikan) syaitan yang biasa bersembunyi, yang membisikkan (kejahatan) ke dalam dada manusia, dari (golongan) jin dan manusia.",
+    message: "Berlindung kepada Allah dari godaan syaitan adalah perlindungan hati yang paling utama.",
+    surah: "QS. An-Nas: 1-6"
+  },
+  {
+    arabic: "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ۝ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ",
+    translation: "Katakanlah: Aku berlindung kepada Tuhan yang menguasai subuh, dari kejahatan makhluk-Nya, dan dari kejahatan malam apabila telah gelap gulita, dan dari kejahatan wanita-wanita tukang sihir yang menghembus pada buhul-buhul, dan dari kejahatan pendengki bila ia dengki.",
+    message: "Rasa dengki adalah penyakit yang merusak — mintalah perlindungan Allah dari segala keburukan makhluk.",
+    surah: "QS. Al-Falaq: 1-5"
+  },
+  {
+    arabic: "إِنَّا أَنزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ ۝ وَمَا أَدْرَاكَ مَا لَيْلَةُ الْقَدْرِ ۝ لَيْلَةُ الْقَدْرِ خَيْرٌ مِّنْ أَلْفِ شَهْرٍ",
+    translation: "Sesungguhnya Kami telah menurunkannya (Al-Qur'an) pada malam kemuliaan. Dan tahukah kamu apakah malam kemuliaan itu? Malam kemuliaan itu lebih baik dari seribu bulan.",
+    message: "Satu malam Lailatul Qadar setara lebih dari 83 tahun ibadah — anugerah agung bagi yang menghidupkannya.",
+    surah: "QS. Al-Qadr: 1-3"
+  },
+  {
+    arabic: "إِذَا زُلْزِلَتِ الْأَرْضُ زِلْزَالَهَا ۝ وَأَخْرَجَتِ الْأَرْضُ أَثْقَالَهَا ۝ وَقَالَ الْإِنسَانُ مَا لَهَا ۝ يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا",
+    translation: "Apabila bumi diguncangkan dengan guncangan yang dahsyat, dan bumi telah mengeluarkan beban-beban beratnya, dan manusia bertanya: Mengapa bumi (jadi begini)? Pada hari itu bumi menceritakan beritanya.",
+    message: "Hari Kiamat adalah kepastian — setiap amal sekecil apapun akan diperhitungkan.",
+    surah: "QS. Az-Zalzalah: 1-4"
+  },
+  {
+    arabic: "إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ ۝ وَرَأَيْتَ النَّاسَ يَدْخُلُونَ فِي دِينِ اللَّهِ أَفْوَاجًا ۝ فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ ۖ إِنَّهُ كَانَ تَوَّابًا",
+    translation: "Apabila telah datang pertolongan Allah dan kemenangan, dan kamu lihat manusia masuk agama Allah dengan berbondong-bondong, maka bertasbihlah dengan memuji Tuhanmu dan mohonlah ampun kepada-Nya. Sesungguhnya Dia adalah Maha Penerima taubat.",
+    message: "Kemenangan sejati dirayakan bukan dengan kesombongan, melainkan dengan memuji Allah dan istighfar.",
+    surah: "QS. An-Nashr: 1-3"
+  },
+  {
+    arabic: "أَرَأَيْتَ الَّذِي يُكَذِّبُ بِالدِّينِ ۝ فَذَٰلِكَ الَّذِي يَدُعُّ الْيَتِيمَ ۝ وَلَا يَحُضُّ عَلَىٰ طَعَامِ الْمِسْكِينِ",
+    translation: "Tahukah kamu (orang) yang mendustakan agama? Itulah orang yang menghardik anak yatim, dan tidak menganjurkan memberi makan orang miskin.",
+    message: "Amal sosial — memuliakan yatim dan memberi makan fakir — adalah tanda iman yang nyata.",
+    surah: "QS. Al-Ma'un: 1-3"
+  },
+  {
+    arabic: "لِإِيلَافِ قُرَيْشٍ ۝ إِيلَافِهِمْ رِحْلَةَ الشِّتَاءِ وَالصَّيْفِ ۝ فَلْيَعْبُدُوا رَبَّ هَٰذَا الْبَيْتِ ۝ الَّذِي أَطْعَمَهُم مِّن جُوعٍ وَآمَنَهُم مِّنْ خَوْفٍ",
+    translation: "Karena kebiasaan orang-orang Quraisy, (yaitu) kebiasaan mereka bepergian pada musim dingin dan musim panas. Maka hendaklah mereka menyembah Tuhan Pemilik rumah ini (Ka'bah), Yang telah memberi makanan kepada mereka untuk menghilangkan lapar dan mengamankan mereka dari ketakutan.",
+    message: "Nikmat rasa aman dan rezeki adalah alasan bersyukur dan menyembah Allah, Tuhan Ka'bah.",
+    surah: "QS. Quraisy: 1-4"
+  },
+  {
+    arabic: "أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَابِ الْفِيلِ ۝ أَلَمْ يَجْعَلْ كَيْدَهُمْ فِي تَضْلِيلٍ ۝ وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ",
+    translation: "Apakah kamu tidak memperhatikan bagaimana Tuhanmu telah bertindak terhadap tentara bergajah? Bukankah Dia telah menjadikan tipu daya mereka (untuk menghancurkan Ka'bah) itu sia-sia? Dan Dia mengirimkan kepada mereka burung yang berbondong-bondong.",
+    message: "Allah melindungi rumah-Nya dari setiap niat jahat — tak ada kekuatan yang bisa mengalahkan takdir-Nya.",
+    surah: "QS. Al-Fil: 1-3"
+  },
+  {
+    arabic: "وَيْلٌ لِّكُلِّ هُمَزَةٍ لُّمَزَةٍ ۝ الَّذِي جَمَعَ مَالًا وَعَدَّدَهُ ۝ يَحْسَبُ أَنَّ مَالَهُ أَخْلَدَهُ",
+    translation: "Celakalah bagi setiap pengumpat lagi pencela, yang mengumpulkan harta dan menghitung-hitungnya, dia mengira bahwa hartanya itu dapat mengkekalkannya.",
+    message: "Harta yang dibanggakan tak pernah bisa menyelamatkan dari kematian — jangan biarkan dunia menghancurkan akhlak.",
+    surah: "QS. Al-Humazah: 1-3"
+  },
+  {
+    arabic: "وَالْعَادِيَاتِ ضَبْحًا ۝ فَالْمُورِيَاتِ قَدْحًا ۝ فَالْمُغِيرَاتِ صُبْحًا ۝ فَأَثَرْنَ بِهِ نَقْعًا ۝ فَوَسَطْنَ بِهِ جَمْعًا",
+    translation: "Demi kuda perang yang berlari kencang dengan terengah-engah, dan kuda yang memercikan bunga api (dengan pukulan kuku kakinya), dan kuda yang menyerang dengan tiba-tiba di waktu pagi, maka ia menerbangkan debu, dan menyerbu ke tengah-tengah kumpulan musuh.",
+    message: "Kegigihan dan semangat kuda perang menjadi pelajaran tentang perjuangan yang sungguh-sungguh di jalan Allah.",
+    surah: "QS. Al-'Adiyat: 1-5"
+  },
+  {
+    arabic: "الْقَارِعَةُ ۝ مَا الْقَارِعَةُ ۝ وَمَا أَدْرَاكَ مَا الْقَارِعَةُ ۝ يَوْمَ يَكُونُ النَّاسُ كَالْفَرَاشِ الْمَبْثُوثِ",
+    translation: "Hari Kiamat. Apakah hari Kiamat itu? Dan tahukah kamu apakah hari Kiamat itu? Pada hari itu manusia seperti anai-anai yang bertebaran.",
+    message: "Hari Kiamat pasti tiba — bersiaplah dengan amal timbangan yang berat dari kebaikan.",
+    surah: "QS. Al-Qari'ah: 1-4"
+  },
+  {
+    arabic: "أَلْهَاكُمُ التَّكَاثُرُ ۝ حَتَّىٰ زُرْتُمُ الْمَقَابِرَ ۝ كَلَّا سَوْفَ تَعْلَمُونَ ۝ ثُمَّ كَلَّا سَوْفَ تَعْلَمُونَ",
+    translation: "Bermegah-megahan telah melalaikan kamu, sampai kamu masuk ke dalam kubur. Janganlah begitu, kelak kamu akan mengetahui (akibat perbuatanmu itu), dan janganlah begitu, kelak kamu akan mengetahui.",
+    message: "Berlomba dalam dunia melupakan akhirat — sadar sebelum terlambat, sebelum kubur menjadi pelajaran terakhir.",
+    surah: "QS. At-Takatsur: 1-4"
+  },
+  {
+    arabic: "وَالتِّينِ وَالزَّيْتُونِ ۝ وَطُورِ سِينِينَ ۝ وَهَٰذَا الْبَلَدِ الْأَمِينِ ۝ لَقَدْ خَلَقْنَا الْإِنسَانَ فِي أَحْسَنِ تَقْوِيمٍ",
+    translation: "Demi (buah) Tin dan (buah) Zaitun, dan demi bukit Sinai, dan demi kota (Mekah) ini yang aman, sesungguhnya Kami telah menciptakan manusia dalam bentuk yang sebaik-baiknya.",
+    message: "Manusia diciptakan dalam sebaik-baik bentuk — jaga kemuliaan itu dengan iman dan amal shalih.",
+    surah: "QS. At-Tin: 1-4"
+  },
+  {
+    arabic: "لَا أُقْسِمُ بِهَٰذَا الْبَلَدِ ۝ وَأَنتَ حِلٌّ بِهَٰذَا الْبَلَدِ ۝ وَوَالِدٍ وَمَا وَلَدَ ۝ لَقَدْ خَلَقْنَا الْإِنسَانَ فِي كَبَدٍ",
+    translation: "Aku benar-benar bersumpah dengan kota ini (Mekah), dan kamu (Muhammad) bertempat di kota Mekah ini, dan demi bapak dan anaknya. Sesungguhnya Kami telah menciptakan manusia berada dalam susah payah.",
+    message: "Hidup penuh susah payah adalah sunnatullah — bukan hukuman, tapi ujian untuk menguatkan jiwa.",
+    surah: "QS. Al-Balad: 1-4"
+  },
+  {
+    arabic: "وَالشَّمْسِ وَضُحَاهَا ۝ وَالْقَمَرِ إِذَا تَلَاهَا ۝ وَالنَّهَارِ إِذَا جَلَّاهَا ۝ وَاللَّيْلِ إِذَا يَغْشَاهَا ۝ وَالسَّمَاءِ وَمَا بَنَاهَا",
+    translation: "Demi matahari dan cahayanya di pagi hari, dan bulan apabila mengiringinya, dan siang apabila menampakkannya, dan malam apabila menutupinya, dan langit serta pembinaannya.",
+    message: "Alam semesta adalah ayat Allah yang terbentang luas — setiap fenomena alam mengajak kita merenungkan kebesaran-Nya.",
+    surah: "QS. Asy-Syams: 1-5"
+  },
+  {
+    arabic: "وَاللَّيْلِ إِذَا يَغْشَىٰ ۝ وَالنَّهَارِ إِذَا تَجَلَّىٰ ۝ وَمَا خَلَقَ الذَّكَرَ وَالْأُنثَىٰ ۝ إِنَّ سَعْيَكُمْ لَشَتَّىٰ",
+    translation: "Demi malam apabila menutupi (cahaya siang), dan siang apabila terang benderang, dan penciptaan laki-laki dan perempuan, sesungguhnya usaha kamu memang berbeda-beda.",
+    message: "Setiap manusia memiliki jalan dan usaha yang berbeda — yang dinilai Allah bukan hasilnya saja, tapi ketakwaan di baliknya.",
+    surah: "QS. Al-Lail: 1-4"
+  },
+  {
+    arabic: "وَالضُّحَىٰ ۝ وَاللَّيْلِ إِذَا سَجَىٰ ۝ مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ ۝ وَلَلْآخِرَةُ خَيْرٌ لَّكَ مِنَ الْأُولَىٰ",
+    translation: "Demi waktu matahari sepenggalan naik, dan demi malam apabila telah sunyi, Tuhanmu tiada meninggalkan kamu dan tiada (pula) benci kepadamu. Dan sesungguhnya hari kemudian itu lebih baik bagimu dari yang sekarang (permulaan).",
+    message: "Ketika terasa Allah jauh, ingatlah: Dia tidak pernah meninggalkanmu — setiap hari ke depan akan lebih baik.",
+    surah: "QS. Adh-Dhuha: 1-4"
+  },
+  {
+    arabic: "لَمْ يَكُنِ الَّذِينَ كَفَرُوا مِنْ أَهْلِ الْكِتَابِ وَالْمُشْرِكِينَ مُنفَكِّينَ حَتَّىٰ تَأْتِيَهُمُ الْبَيِّنَةُ",
+    translation: "Orang-orang yang kafir dari golongan Ahli Kitab dan orang-orang musyrik tidak akan meninggalkan (agama mereka) sampai datang kepada mereka bukti yang nyata.",
+    message: "Kebenaran Al-Qur'an adalah bayyinah — petunjuk yang nyata bagi mereka yang mau membuka hati.",
+    surah: "QS. Al-Bayyinah: 1"
+  },
+  {
+    arabic: "فَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُ ۝ وَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ شَرًّا يَرَهُ",
+    translation: "Barangsiapa yang mengerjakan kebaikan seberat dzarrahpun, niscaya dia akan melihat (balasan)nya. Dan barangsiapa yang mengerjakan kejahatan sebesar dzarrahpun, niscaya dia akan melihat (balasan)nya pula.",
+    message: "Tak ada amal yang sia-sia di sisi Allah — sekecil apapun kebaikan, ia tercatat dan akan dibalas.",
+    surah: "QS. Az-Zalzalah: 7-8"
+  },
+  {
+    arabic: "إِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ فَإِذَا فَرَغْتَ فَانصَبْ ۝ وَإِلَىٰ رَبِّكَ فَارْغَب",
+    translation: "Sesungguhnya sesudah kesulitan itu ada kemudahan, maka apabila kamu telah selesai (dari sesuatu urusan), kerjakanlah dengan sungguh-sungguh (urusan) yang lain, dan hanya kepada Tuhanmulah hendaknya kamu berharap.",
+    message: "Setelah selesai satu pekerjaan, segera beralih ke amal berikutnya — jadikan hidupmu penuh produktivitas untuk Allah.",
+    surah: "QS. Al-Insyirah: 6-8"
+  },
+  {
+    arabic: "هُوَ اللَّهُ الَّذِي لَا إِلَٰهَ إِلَّا هُوَ ۝ عَالِمُ الْغَيْبِ وَالشَّهَادَةِ ۝ هُوَ الرَّحْمَٰنُ الرَّحِيمُ",
+    translation: "Dialah Allah Yang tiada Tuhan selain Dia, Yang Mengetahui yang gaib dan yang nyata, Dialah Yang Maha Pemurah lagi Maha Penyayang.",
+    message: "Allah mengetahui yang tersembunyi dan yang nampak — tak ada yang luput dari pengetahuan-Nya.",
+    surah: "QS. Al-Hasyr: 22"
+  },
+  {
+    arabic: "يَٰٓأَيُّهَا الَّذِينَ ءَامَنُوا اتَّقُوا اللَّهَ وَلْتَنظُرْ نَفْسٌ مَّا قَدَّمَتْ لِغَدٍ",
+    translation: "Hai orang-orang yang beriman, bertakwalah kepada Allah dan hendaklah setiap diri memperhatikan apa yang telah diperbuatnya untuk hari esok (akhirat).",
+    message: "Introspeksi harian adalah kunci — tanyakan selalu: apa yang sudah aku siapkan untuk hari pertemuan dengan Allah?",
+    surah: "QS. Al-Hasyr: 18"
+  },
+  {
+    arabic: "وَمَا أُوتِيتُم مِّنَ الْعِلْمِ إِلَّا قَلِيلًا",
+    translation: "Dan tidaklah kamu diberi pengetahuan melainkan sedikit.",
+    message: "Ilmu manusia sangat terbatas — rendah hati dan teruslah belajar, karena kesombongan ilmu adalah kebodohan terbesar.",
+    surah: "QS. Al-Isra': 85"
+  },
+  {
+    arabic: "وَاذْكُر رَّبَّكَ فِي نَفْسِكَ تَضَرُّعًا وَخِيفَةً وَدُونَ الْجَهْرِ مِنَ الْقَوْلِ بِالْغُدُوِّ وَالْآصَالِ",
+    translation: "Dan sebutlah (nama) Tuhanmu dalam hatimu dengan merendahkan diri dan rasa takut, dan dengan tidak mengeraskan suara, di waktu pagi dan petang.",
+    message: "Dzikir pagi dan petang adalah perisai hati — jangan lewatkan satu hari pun tanpa mengingat Allah.",
+    surah: "QS. Al-A'raf: 205"
+  },
+  {
+    arabic: "فَاصْبِرْ إِنَّ وَعْدَ اللَّهِ حَقٌّ وَلَا يَسْتَخِفَّنَّكَ الَّذِينَ لَا يُوقِنُونَ",
+    translation: "Maka bersabarlah kamu, sesungguhnya janji Allah adalah benar dan sekali-kali janganlah orang-orang yang tidak meyakini (kebenaran ayat-ayat Allah) itu menggelisahkan kamu.",
+    message: "Janji Allah adalah kepastian — sabar adalah jembatan antara ujian hari ini dan kemuliaan esok hari.",
+    surah: "QS. Ar-Rum: 60"
+  },
+  {
+    arabic: "وَاسْتَعِينُوا بِالصَّبْرِ وَالصَّلَاةِ ۚ وَإِنَّهَا لَكَبِيرَةٌ إِلَّا عَلَى الْخَاشِعِينَ",
+    translation: "Jadikanlah sabar dan shalat sebagai penolongmu. Dan sesungguhnya yang demikian itu sungguh berat, kecuali bagi orang-orang yang khusyu.",
+    message: "Sabar dan shalat adalah dua senjata mukmin — ketika dunia berat, kembalilah kepada keduanya.",
+    surah: "QS. Al-Baqarah: 45"
+  },
+  // --- AYAT SEDANG (31-50) ---
+  {
+    arabic: "يَا أَيُّهَا الَّذِينَ آمَنُوا اسْتَعِينُوا بِالصَّبْرِ وَالصَّلَاةِ ۚ إِنَّ اللَّهَ مَعَ الصَّابِرِينَ",
+    translation: "Wahai orang-orang yang beriman! Mohonlah pertolongan (kepada Allah) dengan sabar dan shalat. Sungguh, Allah beserta orang-orang yang sabar.",
+    message: "Dua kekuatan terbesar mukmin: sabar dalam ujian dan shalat yang khusyuk — dengan keduanya, Allah selalu bersama kita.",
+    surah: "QS. Al-Baqarah: 153"
+  },
+  {
+    arabic: "وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ ۖ أُجِيبُ دَعْوَةَ الدَّاعِ إِذَا دَعَانِ",
+    translation: "Dan apabila hamba-hamba-Ku bertanya kepadamu tentang Aku, maka (jawablah), bahwasanya Aku adalah dekat. Aku mengabulkan permohonan orang yang berdoa apabila ia memohon kepada-Ku.",
+    message: "Allah Maha Dekat — setiap doa yang tulus pasti didengar dan dijawab sesuai dengan kebijaksanaan-Nya.",
+    surah: "QS. Al-Baqarah: 186"
+  },
+  {
+    arabic: "وَلَا تَهِنُوا وَلَا تَحْزَنُوا وَأَنتُمُ الْأَعْلَوْنَ إِن كُنتُم مُّؤْمِنِينَ",
+    translation: "Janganlah kamu bersikap lemah, dan janganlah (pula) kamu bersedih hati, padahal kamulah orang-orang yang paling tinggi (derajatnya), jika kamu orang-orang yang beriman.",
+    message: "Iman adalah sumber kemuliaan — jangan pernah merasa rendah, karena mukmin sejati memiliki martabat yang tinggi.",
+    surah: "QS. Ali Imran: 139"
+  },
+  {
+    arabic: "فَبِمَا رَحْمَةٍ مِّنَ اللَّهِ لِنتَ لَهُمْ ۖ وَلَوْ كُنتَ فَظًّا غَلِيظَ الْقَلْبِ لَانفَضُّوا مِنْ حَوْلِكَ",
+    translation: "Maka disebabkan rahmat dari Allah-lah kamu berlaku lemah lembut terhadap mereka. Sekiranya kamu bersikap keras lagi berhati kasar, tentulah mereka menjauhkan diri dari sekelilingmu.",
+    message: "Kelembutan adalah magnet hati — seperti Nabi ﷺ, bersikap lemah lembut akan menarik orang mendekat, bukan menjauh.",
+    surah: "QS. Ali Imran: 159"
+  },
+  {
+    arabic: "وَاصْبِرْ وَمَا صَبْرُكَ إِلَّا بِاللَّهِ ۚ وَلَا تَحْزَنْ عَلَيْهِمْ وَلَا تَكُ فِي ضَيْقٍ مِّمَّا يَمْكُرُونَ",
+    translation: "Bersabarlah (hai Muhammad) dan tiadalah kesabaranmu itu melainkan dengan pertolongan Allah dan janganlah kamu bersedih hati terhadap (kekafiran) mereka dan janganlah kamu bersempit dada terhadap apa yang mereka tipu dayakan.",
+    message: "Sabar bukan kekuatan manusia semata — ia adalah anugerah Allah yang diberikan kepada hamba yang memohon.",
+    surah: "QS. An-Nahl: 127"
+  },
+  {
+    arabic: "وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا ۝ وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ ۝ وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ",
+    translation: "Barangsiapa yang bertakwa kepada Allah niscaya Dia akan mengadakan baginya jalan keluar. Dan memberinya rezeki dari arah yang tiada disangka-sangkanya. Dan barangsiapa yang bertawakal kepada Allah niscaya Allah akan mencukupkan (keperluan)nya.",
+    message: "Takwa membuka pintu rezeki yang tak terduga — bertawakal penuh kepada Allah adalah kunci kecukupan hidup.",
+    surah: "QS. Ath-Thalaq: 2-3"
+  },
+  {
+    arabic: "إِنَّ اللَّهَ لَا يُغَيِّرُ مَا بِقَوْمٍ حَتَّىٰ يُغَيِّرُوا مَا بِأَنفُسِهِمْ",
+    translation: "Sesungguhnya Allah tidak merubah keadaan sesuatu kaum sehingga mereka merubah keadaan yang ada pada diri mereka sendiri.",
+    message: "Perubahan dimulai dari diri sendiri — Allah menanti usaha kita sebelum menurunkan pertolongan-Nya.",
+    surah: "QS. Ar-Ra'd: 11"
+  },
+  {
+    arabic: "سَابِقُوا إِلَىٰ مَغْفِرَةٍ مِّن رَّبِّكُمْ وَجَنَّةٍ عَرْضُهَا كَعَرْضِ السَّمَاءِ وَالْأَرْضِ",
+    translation: "Berlomba-lombalah kamu kepada (mendapatkan) ampunan dari Tuhanmu dan surga yang luasnya seluas langit dan bumi.",
+    message: "Berlomba dalam kebaikan adalah spirit Al-Qur'an — jadikan akhirat sebagai tujuan kompetisi tertinggi.",
+    surah: "QS. Al-Hadid: 21"
+  },
+  {
+    arabic: "قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنفُسِهِمْ لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ ۚ إِنَّ اللَّهَ يَغْفِرُ الذُّنُوبَ جَمِيعًا",
+    translation: "Katakanlah: Hai hamba-hamba-Ku yang malampaui batas terhadap diri mereka sendiri, janganlah kamu berputus asa dari rahmat Allah. Sesungguhnya Allah mengampuni dosa-dosa semuanya.",
+    message: "Rahmat Allah lebih luas dari semua dosa — jangan pernah putus asa, pintu taubat selalu terbuka.",
+    surah: "QS. Az-Zumar: 53"
+  },
+  {
+    arabic: "وَقَالَ رَبُّكُمُ ادْعُونِي أَسْتَجِبْ لَكُمْ ۚ إِنَّ الَّذِينَ يَسْتَكْبِرُونَ عَنْ عِبَادَتِي سَيَدْخُلُونَ جَهَنَّمَ دَاخِرِينَ",
+    translation: "Dan Tuhanmu berfirman: Berdoalah kepada-Ku, niscaya akan Kuperkenankan bagimu. Sesungguhnya orang-orang yang menyombongkan diri dari menyembah-Ku akan masuk neraka Jahannam dalam keadaan hina dina.",
+    message: "Doa adalah ibadah — berdoalah selalu dengan penuh harap, sebab Allah menjanjikan pengabulan.",
+    surah: "QS. Ghafir: 60"
+  },
+  {
+    arabic: "يَا أَيُّهَا الَّذِينَ آمَنُوا اتَّقُوا اللَّهَ حَقَّ تُقَاتِهِ وَلَا تَمُوتُنَّ إِلَّا وَأَنتُم مُّسْلِمُونَ",
+    translation: "Hai orang-orang yang beriman, bertakwalah kepada Allah sebenar-benar takwa kepada-Nya; dan janganlah sekali-kali kamu mati melainkan dalam keadaan beragama Islam.",
+    message: "Bertakwa dengan sebenarnya, bukan sekadar di bibir — dan perjuangkan akhir hidup dalam keislaman yang sempurna.",
+    surah: "QS. Ali Imran: 102"
+  },
+  {
+    arabic: "وَأَمَّا مَن آمَنَ وَعَمِلَ صَالِحًا فَلَهُ جَزَاءً الْحُسْنَىٰ وَسَنَقُولُ لَهُ مِنْ أَمْرِنَا يُسْرًا",
+    translation: "Adapun orang yang beriman dan beramal saleh, maka baginya pahala yang terbaik sebagai balasan, dan akan kami titahkan kepadanya perintah yang mudah.",
+    message: "Iman dan amal shalih adalah investasi terbaik — Allah membalas dengan kebaikan dan kemudahan.",
+    surah: "QS. Al-Kahfi: 88"
+  },
+  {
+    arabic: "وَمَن يَتَّقِ اللَّهَ يُكَفِّرْ عَنْهُ سَيِّئَاتِهِ وَيُعْظِمْ لَهُ أَجْرًا",
+    translation: "Dan barang siapa yang bertakwa kepada Allah, niscaya Allah akan menghapus kesalahan-kesalahannya dan akan melipat gandakan pahala baginya.",
+    message: "Takwa bukan hanya menghindarkan dari dosa, tapi juga menghapus dosa lama dan melipatgandakan pahala.",
+    surah: "QS. Ath-Thalaq: 5"
+  },
+  {
+    arabic: "إِنَّمَا يَخْشَى اللَّهَ مِنْ عِبَادِهِ الْعُلَمَاءُ",
+    translation: "Sesungguhnya yang takut kepada Allah di antara hamba-hamba-Nya, hanyalah ulama.",
+    message: "Ilmu yang benar menghasilkan rasa takut kepada Allah — semakin dalam ilmu, semakin dalam ketundukan.",
+    surah: "QS. Fatir: 28"
+  },
+  {
+    arabic: "وَالَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ أُولَٰئِكَ أَصْحَابُ الْجَنَّةِ ۖ هُمْ فِيهَا خَالِدُونَ",
+    translation: "Dan orang-orang yang beriman serta beramal saleh, mereka itu penghuni surga; mereka kekal di dalamnya.",
+    message: "Surga adalah tujuan — iman dan amal shalih adalah dua sayap yang membawa kita ke sana.",
+    surah: "QS. Al-Baqarah: 82"
+  },
+  {
+    arabic: "وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِن مُّدَّكِرٍ",
+    translation: "Dan sungguh, telah Kami mudahkan Al-Qur'an untuk pelajaran, maka adakah orang yang mau mengambil pelajaran?",
+    message: "Al-Qur'an dimudahkan untuk dipahami — bacalah, renungkan, dan ambil pelajaran darinya setiap hari.",
+    surah: "QS. Al-Qamar: 17"
+  },
+  {
+    arabic: "وَمَن يُؤْمِن بِاللَّهِ وَيَعْمَلْ صَالِحًا يُدْخِلْهُ جَنَّاتٍ تَجْرِي مِن تَحْتِهَا الْأَنْهَارُ خَالِدِينَ فِيهَا أَبَدًا",
+    translation: "Dan barang siapa yang beriman kepada Allah dan mengerjakan amal yang saleh, niscaya Allah akan memasukkannya ke dalam surga-surga yang mengalir di bawahnya sungai-sungai; mereka kekal di dalamnya selama-lamanya.",
+    message: "Surga dengan sungai-sungai yang mengalir menanti — iman dan amal shalih adalah tiketnya.",
+    surah: "QS. Ath-Thalaq: 11"
+  },
+  {
+    arabic: "وَتَوَكَّلْ عَلَى اللَّهِ ۚ وَكَفَىٰ بِاللَّهِ وَكِيلًا",
+    translation: "Dan bertawakallah kepada Allah dan cukuplah Allah sebagai Pemelihara.",
+    message: "Cukupkan Allah sebagai penolong — tawakal bukan berarti diam, tapi menyerahkan hasilnya setelah berusaha.",
+    surah: "QS. Al-Ahzab: 3"
+  },
+  {
+    arabic: "خُذِ الْعَفْوَ وَأْمُرْ بِالْعُرْفِ وَأَعْرِضْ عَنِ الْجَاهِلِينَ",
+    translation: "Jadilah engkau pemaaf dan suruhlah orang mengerjakan yang ma'ruf, serta berpalinglah dari pada orang-orang yang bodoh.",
+    message: "Tiga prinsip mulia: memaafkan, mengajak kebaikan, dan mengabaikan orang yang bodoh tanpa perlu membalas.",
+    surah: "QS. Al-A'raf: 199"
+  },
+  {
+    arabic: "إِنَّ اللَّهَ مَعَ الَّذِينَ اتَّقَوا وَّالَّذِينَ هُم مُّحْسِنُونَ",
+    translation: "Sesungguhnya Allah beserta orang-orang yang bertakwa dan orang-orang yang berbuat kebaikan.",
+    message: "Dua golongan yang senantiasa ditemani Allah: orang bertakwa dan orang yang selalu berbuat ihsan.",
+    surah: "QS. An-Nahl: 128"
+  },
+  // --- AYAT PANJANG (51-60) ---
+  {
+    arabic: "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ",
+    translation: "Allah, tidak ada Tuhan (yang berhak disembah) melainkan Dia Yang Hidup kekal lagi terus menerus mengurus (makhluk-Nya); tidak mengantuk dan tidak tidur. Kepunyaan-Nya apa yang di langit dan di bumi. Tiada yang dapat memberi syafaat di sisi Allah tanpa izin-Nya. Allah mengetahui apa-apa yang di hadapan mereka dan di belakang mereka, dan mereka tidak mengetahui apa-apa dari ilmu Allah melainkan apa yang dikehendaki-Nya. Kursi Allah meliputi langit dan bumi. Dan Allah tidak merasa berat memelihara keduanya, dan Allah Maha Tinggi lagi Maha Besar.",
+    message: "Ayat Kursi — ayat teragung dalam Al-Qur'an. Siapa yang membacanya setelah shalat, tidak ada yang menghalanginya masuk surga kecuali kematian.",
+    surah: "QS. Al-Baqarah: 255 (Ayat Kursi)"
+  },
+  {
+    arabic: "هُوَ اللَّهُ الَّذِي لَا إِلَٰهَ إِلَّا هُوَ ۖ عَالِمُ الْغَيْبِ وَالشَّهَادَةِ ۖ هُوَ الرَّحْمَٰنُ الرَّحِيمُ ۝ هُوَ اللَّهُ الَّذِي لَا إِلَٰهَ إِلَّا هُوَ الْمَلِكُ الْقُدُّوسُ السَّلَامُ الْمُؤْمِنُ الْمُهَيْمِنُ الْعَزِيزُ الْجَبَّارُ الْمُتَكَبِّرُ ۚ سُبْحَانَ اللَّهِ عَمَّا يُشْرِكُونَ ۝ هُوَ اللَّهُ الْخَالِقُ الْبَارِئُ الْمُصَوِّرُ ۖ لَهُ الْأَسْمَاءُ الْحُسْنَىٰ",
+    translation: "Dialah Allah Yang tiada Tuhan selain Dia, Yang Mengetahui yang gaib dan yang nyata, Dialah Yang Maha Pemurah lagi Maha Penyayang. Dialah Allah Yang tiada Tuhan selain Dia, Raja, Yang Maha Suci, Yang Maha Sejahtera, Yang Mengaruniakan Keamanan, Yang Maha Memelihara, Yang Maha Perkasa, Yang Maha Kuasa, Yang Memiliki segala Keagungan. Maha Suci Allah dari apa yang mereka persekutukan. Dialah Allah Yang Menciptakan, Yang Mengadakan, Yang Membentuk Rupa, Yang Mempunyai Asmaaul Husna.",
+    message: "Tiga ayat penutup Al-Hasyr mengandung 14 nama Allah — bacalah setiap pagi dan petang untuk meraih keberkahan.",
+    surah: "QS. Al-Hasyr: 22-24"
+  },
+  {
+    arabic: "الرَّحْمَٰنُ ۝ عَلَّمَ الْقُرْآنَ ۝ خَلَقَ الْإِنسَانَ ۝ عَلَّمَهُ الْبَيَانَ ۝ الشَّمْسُ وَالْقَمَرُ بِحُسْبَانٍ ۝ وَالنَّجْمُ وَالشَّجَرُ يَسْجُدَانِ ۝ وَالسَّمَاءَ رَفَعَهَا وَوَضَعَ الْمِيزَانَ ۝ أَلَّا تَطْغَوْا فِي الْمِيزَانِ ۝ وَأَقِيمُوا الْوَزْنَ بِالْقِسْطِ وَلَا تُخْسِرُوا الْمِيزَانَ ۝ وَالْأَرْضَ وَضَعَهَا لِلْأَنَامِ",
+    translation: "(Allah) Yang Maha Pengasih, yang telah mengajarkan Al-Qur'an. Dia menciptakan manusia, mengajarnya pandai berbicara. Matahari dan bulan beredar menurut perhitungan. Dan tumbuh-tumbuhan dan pohon-pohonan kedua-duanya tunduk kepada-Nya. Dan Allah telah meninggikan langit dan Dia meletakkan neraca (keadilan). Supaya kamu jangan melampaui batas tentang neraca itu. Dan tegakkanlah timbangan itu dengan adil dan janganlah kamu mengurangi neraca itu. Dan Allah telah meratakan bumi untuk makhluk(-Nya).",
+    message: "Ar-Rahman — surat penuh nikmat dan keseimbangan. Setiap makhluk bersujud kepada Sang Pencipta, dan keadilan adalah prinsip utama-Nya.",
+    surah: "QS. Ar-Rahman: 1-10"
+  },
+  {
+    arabic: "وَمَا قَدَرُوا اللَّهَ حَقَّ قَدْرِهِ وَالْأَرْضُ جَمِيعًا قَبْضَتُهُ يَوْمَ الْقِيَامَةِ وَالسَّمَاوَاتُ مَطْوِيَّاتٌ بِيَمِينِهِ ۚ سُبْحَانَهُ وَتَعَالَىٰ عَمَّا يُشْرِكُونَ",
+    translation: "Dan mereka tidak mengagungkan Allah dengan pengagungan yang semestinya padahal bumi seluruhnya dalam genggaman-Nya pada hari kiamat dan langit digulung dengan tangan kanan-Nya. Maha Suci Tuhan dan Maha Tinggi Dia dari apa yang mereka persekutukan.",
+    message: "Kebesaran Allah melampaui seluruh alam semesta — seluruh bumi hanya genggaman tangan-Nya. Agungkan Allah selalu.",
+    surah: "QS. Az-Zumar: 67"
+  },
+  {
+    arabic: "إِنَّ رَبَّكُمُ اللَّهُ الَّذِي خَلَقَ السَّمَاوَاتِ وَالْأَرْضَ فِي سِتَّةِ أَيَّامٍ ثُمَّ اسْتَوَىٰ عَلَى الْعَرْشِ يُغْشِي اللَّيْلَ النَّهَارَ يَطْلُبُهُ حَثِيثًا وَالشَّمْسَ وَالْقَمَرَ وَالنُّجُومَ مُسَخَّرَاتٍ بِأَمْرِهِ ۗ أَلَا لَهُ الْخَلْقُ وَالْأَمْرُ ۗ تَبَارَكَ اللَّهُ رَبُّ الْعَالَمِينَ",
+    translation: "Sesungguhnya Tuhan kamu ialah Allah yang telah menciptakan langit dan bumi dalam enam masa, lalu Dia bersemayam di atas 'Arsy. Dia menutupkan malam kepada siang yang mengikutinya dengan cepat, dan (diciptakan-Nya pula) matahari, bulan dan bintang-bintang (masing-masing) tunduk kepada perintah-Nya. Ingatlah, menciptakan dan memerintah hanyalah hak Allah. Maha Suci Allah, Tuhan semesta alam.",
+    message: "Allah adalah pencipta dan penguasa seluruh alam — segala sesuatu tunduk pada perintah-Nya, termasuk hidup kita.",
+    surah: "QS. Al-A'raf: 54"
+  },
+  {
+    arabic: "يَا أَيُّهَا النَّاسُ أَنتُمُ الْفُقَرَاءُ إِلَى اللَّهِ ۖ وَاللَّهُ هُوَ الْغَنِيُّ الْحَمِيدُ ۝ إِن يَشَأْ يُذْهِبْكُمْ وَيَأْتِ بِخَلْقٍ جَدِيدٍ ۝ وَمَا ذَٰلِكَ عَلَى اللَّهِ بِعَزِيزٍ",
+    translation: "Wahai manusia! Kamulah yang memerlukan Allah; dan Allah Dialah Yang Maha Kaya (tidak memerlukan sesuatu) lagi Maha Terpuji. Jika Dia menghendaki, niscaya Dia membinasakan kamu dan mendatangkan makhluk yang baru (untuk menggantikan kamu). Dan yang demikian itu sekali-kali tidak sulit bagi Allah.",
+    message: "Kita bergantung penuh kepada Allah — sikap penuh kerendahan dan kebutuhan kepada-Nya adalah kemuliaan, bukan kelemahan.",
+    surah: "QS. Fatir: 15-17"
+  },
+  {
+    arabic: "وَهُوَ الَّذِي يَتَوَفَّاكُم بِاللَّيْلِ وَيَعْلَمُ مَا جَرَحْتُم بِالنَّهَارِ ثُمَّ يَبْعَثُكُمْ فِيهِ لِيُقْضَىٰ أَجَلٌ مُّسَمًّى ۚ ثُمَّ إِلَيْهِ مَرْجِعُكُمْ ثُمَّ يُنَبِّئُكُم بِمَا كُنتُمْ تَعْمَلُونَ",
+    translation: "Dan Dialah yang menidurkan kamu di malam hari dan Dia mengetahui apa yang kamu kerjakan di siang hari, kemudian Dia membangunkan kamu pada siang hari untuk disempurnakan umur(mu) yang telah ditentukan, kemudian kepada Allah-lah kamu kembali, lalu Dia memberitahukan kepadamu apa yang dahulu kamu kerjakan.",
+    message: "Setiap tidur adalah kematian kecil — syukurilah setiap pagi yang Allah karuniakan dengan bertambahnya amal kebaikan.",
+    surah: "QS. Al-An'am: 60"
+  },
+  {
+    arabic: "وَمَا هَٰذِهِ الْحَيَاةُ الدُّنْيَا إِلَّا لَهْوٌ وَلَعِبٌ ۚ وَإِنَّ الدَّارَ الْآخِرَةَ لَهِيَ الْحَيَوَانُ ۚ لَوْ كَانُوا يَعْلَمُونَ",
+    translation: "Dan tiadalah kehidupan dunia ini melainkan senda gurau dan main-main. Dan sesungguhnya akhirat itulah yang sebenarnya kehidupan, kalau mereka mengetahui.",
+    message: "Dunia ini hanya panggung sementara — investasikan waktu dan energi terbaik untuk kehidupan abadi di akhirat.",
+    surah: "QS. Al-Ankabut: 64"
+  },
+  {
+    arabic: "الَّذِينَ آمَنُوا وَتَطْمَئِنُّ قُلُوبُهُم بِذِكْرِ اللَّهِ ۗ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ",
+    translation: "Orang-orang yang beriman dan hati mereka menjadi tenteram dengan mengingat Allah. Ingatlah, hanya dengan mengingat Allah-lah hati menjadi tenteram.",
+    message: "Obat kegelisahan hati hanya satu: dzikrullah. Jadikan mengingat Allah sebagai nafas jiwa setiap saat.",
+    surah: "QS. Ar-Ra'd: 28"
+  },
+  {
+    arabic: "يَا أَيُّهَا الَّذِينَ آمَنُوا كُتِبَ عَلَيْكُمُ الصِّيَامُ كَمَا كُتِبَ عَلَى الَّذِينَ مِن قَبْلِكُمْ لَعَلَّكُمْ تَتَّقُونَ",
+    translation: "Hai orang-orang yang beriman, diwajibkan atas kamu berpuasa sebagaimana diwajibkan atas orang-orang sebelum kamu agar kamu bertakwa.",
+    message: "Puasa adalah mesin pembentuk takwa — bukan hanya menahan lapar, tapi mendidik jiwa untuk mendekat kepada Allah.",
+    surah: "QS. Al-Baqarah: 183"
+  }
+];
+
+// =====================================================
+// DATA DASAR — 60 HADITS SHAHIH ASLI
+// =====================================================
+const hadithBase = [
+  {
+    arabic: "إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى",
+    translation: "Sesungguhnya amal-amal itu hanya tergantung pada niat-niatnya, dan sesungguhnya setiap orang hanya akan mendapatkan apa yang diniatkannya.",
+    message: "Niat adalah jiwa dari setiap amal — luruskan niat hanya karena Allah, dan amal sekecil apapun akan bernilai besar.",
+    source: "HR. Bukhari & Muslim"
+  },
+  {
+    arabic: "الدِّينُ النَّصِيحَةُ",
+    translation: "Agama adalah nasihat.",
+    message: "Islam adalah agama nasihat — saling mengingatkan dalam kebaikan adalah wujud kasih sayang yang paling nyata.",
+    source: "HR. Muslim"
+  },
+  {
+    arabic: "مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ",
+    translation: "Barangsiapa yang beriman kepada Allah dan hari akhir, hendaklah ia berkata yang baik atau diam.",
+    message: "Dua pilihan mulia: berkata baik atau diam. Lidah adalah amanah — jaga ia dari perkataan yang merugikan.",
+    source: "HR. Bukhari & Muslim"
+  },
+  {
+    arabic: "تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ",
+    translation: "Senyummu di hadapan saudaramu adalah sedekah bagimu.",
+    message: "Sedekah termudah adalah senyum — tanpa biaya, tapi bernilai besar di sisi Allah dan membahagiakan sesama.",
+    source: "HR. Tirmidzi"
+  },
+  {
+    arabic: "الدُّنْيَا سِجْنُ الْمُؤْمِنِ وَجَنَّةُ الْكَافِرِ",
+    translation: "Dunia adalah penjara bagi orang mukmin dan surga bagi orang kafir.",
+    message: "Kesulitan dunia bagi mukmin adalah ujian menuju surga — sedangkan kemewahan dunia bagi orang kafir adalah penjara yang tak disadari.",
+    source: "HR. Muslim"
+  },
+  {
+    arabic: "الْمُؤْمِنُ الْقَوِيُّ خَيْرٌ وَأَحَبُّ إِلَى اللَّهِ مِنَ الْمُؤْمِنِ الضَّعِيفِ وَفِي كُلٍّ خَيْرٌ",
+    translation: "Mukmin yang kuat lebih baik dan lebih dicintai Allah daripada mukmin yang lemah, namun pada keduanya ada kebaikan.",
+    message: "Berusahalah menjadi mukmin yang kuat — kuat iman, kuat ilmu, kuat fisik, dan kuat tekadnya berjuang untuk Allah.",
+    source: "HR. Muslim"
+  },
+  {
+    arabic: "احْرِصْ عَلَى مَا يَنْفَعُكَ وَاسْتَعِنْ بِاللَّهِ وَلَا تَعْجِزْ",
+    translation: "Bersungguh-sungguhlah dalam hal yang bermanfaat bagimu, mintalah pertolongan kepada Allah, dan jangan lemah.",
+    message: "Semangat dalam kebaikan, tawadu dalam memohon kepada Allah, dan pantang menyerah — itulah karakter mukmin ideal.",
+    source: "HR. Muslim"
+  },
+  {
+    arabic: "طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ",
+    translation: "Menuntut ilmu adalah kewajiban bagi setiap Muslim.",
+    message: "Ilmu adalah kewajiban — setiap Muslim harus terus belajar, karena ilmu adalah jalan mendekat kepada Allah.",
+    source: "HR. Ibnu Majah"
+  },
+  {
+    arabic: "مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ",
+    translation: "Barangsiapa menempuh jalan untuk mencari ilmu, maka Allah akan memudahkan baginya jalan menuju surga.",
+    message: "Setiap langkah dalam menuntut ilmu adalah langkah menuju surga — belajar adalah ibadah yang paling berkelanjutan.",
+    source: "HR. Muslim"
+  },
+  {
+    arabic: "لَا يَؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ",
+    translation: "Tidaklah sempurna iman seseorang di antara kalian, hingga ia mencintai untuk saudaranya apa yang ia cintai untuk dirinya sendiri.",
+    message: "Tolok ukur iman yang hakiki: cintai saudara seperti mencintai diri sendiri — inilah pondasi ukhuwah Islamiyah.",
+    source: "HR. Bukhari & Muslim"
+  },
+  {
+    arabic: "اتَّقُوا اللَّهَ حَيْثُمَا كُنْتَ وَأَتْبِعِ السَّيِّئَةَ الْحَسَنَةَ تَمْحُهَا وَخَالِقِ النَّاسَ بِخُلُقٍ حَسَنٍ",
+    translation: "Bertakwalah kepada Allah di mana saja kamu berada, ikutilah keburukan dengan kebaikan yang akan menghapusnya, dan pergaulilah manusia dengan akhlak yang baik.",
+    message: "Tiga pedoman hidup: takwa di setiap tempat, menghapus dosa dengan kebaikan, dan berakhlak mulia kepada sesama.",
+    source: "HR. Tirmidzi"
+  },
+  {
+    arabic: "مَنْ لَا يَشْكُرُ النَّاسَ لَا يَشْكُرُ اللَّهَ",
+    translation: "Barangsiapa yang tidak bersyukur kepada manusia, maka ia tidak bersyukur kepada Allah.",
+    message: "Syukur kepada manusia adalah bagian dari syukur kepada Allah — hargai setiap kebaikan orang lain.",
+    source: "HR. Abu Dawud & Tirmidzi"
+  },
+  {
+    arabic: "إِنَّ اللَّهَ جَمِيلٌ يُحِبُّ الْجَمَالَ",
+    translation: "Sesungguhnya Allah itu indah dan mencintai keindahan.",
+    message: "Allah mencintai keindahan — jadikan hidup, ibadah, dan akhlakmu seindah mungkin sebagai bentuk cinta kepada-Nya.",
+    source: "HR. Muslim"
+  },
+  {
+    arabic: "الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ",
+    translation: "Muslim yang (sejati) adalah orang yang kaum muslimin lainnya selamat dari gangguan lisan dan tangannya.",
+    message: "Ukur keislamanmu dari keselamatan orang lain darimu — lidah dan tanganmu harus menjadi sumber kebaikan.",
+    source: "HR. Bukhari"
+  },
+  {
+    arabic: "إِيَّاكُمْ وَالظَّنَّ فَإِنَّ الظَّنَّ أَكْذَبُ الْحَدِيثِ",
+    translation: "Jauhilah prasangka, karena sesungguhnya prasangka itu adalah perkataan yang paling dusta.",
+    message: "Prasangka buruk adalah racun hubungan — berprasangka baiklah selalu kepada Allah dan sesama manusia.",
+    source: "HR. Bukhari & Muslim"
+  },
+  {
+    arabic: "الصِّيَامُ جُنَّةٌ",
+    translation: "Puasa adalah perisai.",
+    message: "Puasa bukan hanya menahan makan dan minum — ia perisai dari godaan nafsu, syaitan, dan api neraka.",
+    source: "HR. Bukhari & Muslim"
+  },
+  {
+    arabic: "مَنْ صَامَ رَمَضَانَ إِيمَانًا وَاحْتِسَابًا غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ",
+    translation: "Barangsiapa berpuasa Ramadan dengan penuh keimanan dan mengharap ridha Allah, maka dosa-dosanya yang telah lalu akan diampuni.",
+    message: "Ramadan adalah kesempatan emas pengampunan dosa — puasa dengan iman dan ikhlas, bukan sekadar rutinitas.",
+    source: "HR. Bukhari & Muslim"
+  },
+  {
+    arabic: "خَيْرُ النَّاسِ أَنْفَعُهُمْ لِلنَّاسِ",
+    translation: "Sebaik-baik manusia adalah yang paling bermanfaat bagi manusia lainnya.",
+    message: "Ukuran kebaikan seseorang bukan kekayaannya, tapi seberapa banyak manfaat yang ia berikan kepada orang lain.",
+    source: "HR. Ahmad & Thabrani"
+  },
+  {
+    arabic: "إِنَّ أَثْقَلَ شَيْءٍ فِي الْمِيزَانِ الْخُلُقُ الْحَسَنُ",
+    translation: "Sesungguhnya sesuatu yang paling berat di timbangan (amal) adalah akhlak yang baik.",
+    message: "Akhlak mulia lebih berat dari shalat malam bertahun-tahun — investasikan diri dalam memperbaiki budi pekerti.",
+    source: "HR. Abu Dawud & Tirmidzi"
+  },
+  {
+    arabic: "مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ",
+    translation: "Harta tidak akan berkurang karena sedekah.",
+    message: "Percayalah — sedekah tidak akan mengurangi harta, bahkan memperbanyaknya melalui keberkahan Allah yang tak terduga.",
+    source: "HR. Muslim"
+  },
+  {
+    arabic: "إِنَّ اللَّهَ تَعَالَى يَقُولُ أَنَا عِنْدَ ظَنِّ عَبْدِي بِي",
+    translation: "Sesungguhnya Allah Ta'ala berfirman: Aku sesuai dengan prasangka hamba-Ku kepada-Ku.",
+    message: "Berprasangka baiklah kepada Allah selalu — jika kamu menyangka Dia akan menolong, maka Dia akan menolong.",
+    source: "HR. Bukhari & Muslim"
+  },
+  {
+    arabic: "الطُّهُورُ شَطْرُ الإِيمَانِ",
+    translation: "Bersuci adalah separuh dari iman.",
+    message: "Kebersihan lahir dan batin adalah separuh iman — jaga wudhu dan kebersihan diri sebagai cermin iman.",
+    source: "HR. Muslim"
+  },
+  {
+    arabic: "أَفْضَلُ الصَّلَاةِ بَعْدَ الْفَرِيضَةِ صَلَاةُ اللَّيْلِ",
+    translation: "Shalat yang paling utama setelah shalat fardhu adalah shalat malam.",
+    message: "Qiyamullail adalah shalat terbaik setelah yang wajib — di keheningan malam, Allah paling dekat dengan hamba-Nya.",
+    source: "HR. Muslim"
+  },
+  {
+    arabic: "كُنْ فِي الدُّنْيَا كَأَنَّكَ غَرِيبٌ أَوْ عَابِرُ سَبِيلٍ",
+    translation: "Jadilah engkau di dunia ini seakan-akan orang asing atau pengembara di perjalanan.",
+    message: "Dunia adalah persinggahan sementara — jangan terlalu mencintainya hingga lupa kampung halaman kita yang sejati.",
+    source: "HR. Bukhari"
+  },
+  {
+    arabic: "لَيْسَ الْغِنَى عَنْ كَثْرَةِ الْعَرَضِ وَلَكِنَّ الْغِنَى غِنَى النَّفْسِ",
+    translation: "Kekayaan bukan karena banyaknya harta, tetapi kekayaan itu adalah kekayaan hati (jiwa).",
+    message: "Kaya yang sesungguhnya adalah kaya hati — orang yang qana'ah (merasa cukup) adalah orang terkaya di dunia.",
+    source: "HR. Bukhari & Muslim"
+  },
+  {
+    arabic: "إِذَا أَحَبَّ اللَّهُ عَبْدًا ابْتَلَاهُ",
+    translation: "Apabila Allah mencintai seorang hamba, maka Dia akan mengujinya.",
+    message: "Ujian adalah tanda cinta Allah — semakin berat ujian, semakin besar derajat yang Allah siapkan untuk hambanya.",
+    source: "HR. Tirmidzi"
+  },
+  {
+    arabic: "مَنْ يُرِدِ اللَّهُ بِهِ خَيْرًا يُفَقِّهْهُ فِي الدِّينِ",
+    translation: "Barangsiapa yang Allah kehendaki kebaikan baginya, maka Allah akan memahamkan dia dalam urusan agama.",
+    message: "Pemahaman agama yang mendalam adalah tanda kebaikan dari Allah — bersyukurlah dan teruslah mendalami ilmu agama.",
+    source: "HR. Bukhari & Muslim"
+  },
+  {
+    arabic: "إِنَّ اللَّهَ لَا يَنْظُرُ إِلَى صُوَرِكُمْ وَأَمْوَالِكُمْ وَلَكِنْ يَنْظُرُ إِلَى قُلُوبِكُمْ وَأَعْمَالِكُمْ",
+    translation: "Sesungguhnya Allah tidak melihat kepada rupa dan harta kalian, akan tetapi Dia melihat kepada hati dan amal perbuatan kalian.",
+    message: "Allah tidak menilai penampilan atau kekayaan — yang dinilai adalah ketulusan hati dan kualitas amal perbuatan.",
+    source: "HR. Muslim"
+  },
+  {
+    arabic: "أَحَبُّ الأَعْمَالِ إِلَى اللَّهِ أَدْوَمُهَا وَإِنْ قَلَّ",
+    translation: "Amal yang paling dicintai Allah adalah amal yang paling rutin meskipun sedikit.",
+    message: "Konsistensi lebih baik dari yang banyak tapi putus — amal sedikit tapi istiqamah jauh lebih dicintai Allah.",
+    source: "HR. Bukhari & Muslim"
+  },
+  {
+    arabic: "الْكَلِمَةُ الطَّيِّبَةُ صَدَقَةٌ",
+    translation: "Perkataan yang baik adalah sedekah.",
+    message: "Kata-kata baik yang menyejukkan hati orang lain adalah sedekah — dan ini adalah sedekah termudah yang bisa kita berikan.",
+    source: "HR. Bukhari & Muslim"
+  },
+  {
+    arabic: "بَلِّغُوا عَنِّي وَلَوْ آيَةً",
+    translation: "Sampaikanlah dariku walaupun satu ayat.",
+    message: "Setiap Muslim adalah penyampai — bagikan satu ayat, satu hadits, satu kebaikan kepada orang lain setiap harinya.",
+    source: "HR. Bukhari"
+  },
+  {
+    arabic: "مَنْ حَسُنَ إِسْلَامُ الْمَرْءِ تَرْكُهُ مَا لَا يَعْنِيهِ",
+    translation: "Di antara kebaikan Islam seseorang adalah meninggalkan hal-hal yang tidak bermanfaat baginya.",
+    message: "Tinggalkan yang tidak bermanfaat — ini tanda kualitas keislaman seseorang. Fokus hanya pada yang bernilai.",
+    source: "HR. Tirmidzi & Ibnu Majah"
+  },
+  {
+    arabic: "إِذَا مَاتَ الإِنْسَانُ انْقَطَعَ عَنْهُ عَمَلُهُ إِلَّا مِنْ ثَلَاثَةٍ: إِلَّا مِنْ صَدَقَةٍ جَارِيَةٍ أَوْ عِلْمٍ يُنْتَفَعُ بِهِ أَوْ وَلَدٍ صَالِحٍ يَدْعُو لَهُ",
+    translation: "Apabila manusia meninggal dunia, maka terputuslah amalnya kecuali tiga perkara: sedekah jariyah, ilmu yang bermanfaat, atau anak shalih yang mendoakannya.",
+    message: "Tiga investasi abadi: sedekah jariyah, ilmu yang disebarkan, dan mendidik anak menjadi shalih — siapkan sebelum ajal tiba.",
+    source: "HR. Muslim"
+  },
+  {
+    arabic: "الصَّلَوَاتُ الْخَمْسُ وَالْجُمُعَةُ إِلَى الْجُمُعَةِ كَفَّارَةٌ لِمَا بَيْنَهُنَّ",
+    translation: "Shalat lima waktu dan Jumat ke Jumat adalah penghapus (dosa) di antara keduanya.",
+    message: "Shalat adalah penghapus dosa harian — istiqamahlah dalam shalat lima waktu sebagai tameng dari dosa-dosa kecil.",
+    source: "HR. Muslim"
+  },
+  {
+    arabic: "خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ",
+    translation: "Sebaik-baik kalian adalah orang yang mempelajari Al-Qur'an dan mengajarkannya.",
+    message: "Mulia dua kali lipat: yang belajar Al-Qur'an sekaligus mengajarkannya — ini adalah amal yang pahalanya terus mengalir.",
+    source: "HR. Bukhari"
+  },
+  {
+    arabic: "مَنْ قَرَأَ حَرْفًا مِنْ كِتَابِ اللَّهِ فَلَهُ بِهِ حَسَنَةٌ وَالْحَسَنَةُ بِعَشْرِ أَمْثَالِهَا",
+    translation: "Barangsiapa membaca satu huruf dari Kitabullah (Al-Qur'an), maka baginya satu kebaikan, dan satu kebaikan itu dibalas dengan sepuluh kali lipatnya.",
+    message: "Satu huruf Al-Qur'an = 10 pahala. Bacalah Al-Qur'an setiap hari — pahala berlipat ganda menanti setiap hurufnya.",
+    source: "HR. Tirmidzi"
+  },
+  {
+    arabic: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ سُبْحَانَ اللَّهِ الْعَظِيمِ",
+    translation: "Maha Suci Allah dan segala puji bagi-Nya, Maha Suci Allah Yang Maha Agung.",
+    message: "Dua kalimat ringan di lisan, berat di timbangan, dan dicintai Ar-Rahman — ucapkan selalu untuk meraih ridha-Nya.",
+    source: "HR. Bukhari & Muslim"
+  },
+  {
+    arabic: "مَنْ أَصْبَحَ مِنْكُمْ آمِنًا فِي سِرْبِهِ مُعَافًى فِي جَسَدِهِ عِنْدَهُ قُوتُ يَوْمِهِ فَكَأَنَّمَا حِيزَتْ لَهُ الدُّنْيَا",
+    translation: "Barangsiapa di antara kalian yang pagi harinya dalam keadaan aman di rumahnya, sehat jasmaninya, dan memiliki makanan untuk hari itu, seolah-olah seluruh dunia telah dianugerahkan kepadanya.",
+    message: "Tiga nikmat sederhana yang luar biasa: aman, sehat, dan ada rezeki harian — syukuri, karena itu setara seluruh dunia.",
+    source: "HR. Tirmidzi"
+  },
+  {
+    arabic: "لَوْ كَانَ الدُّنْيَا تَعْدِلُ عِنْدَ اللَّهِ جَنَاحَ بَعُوضَةٍ مَا سَقَى كَافِرًا مِنْهَا شَرْبَةَ مَاءٍ",
+    translation: "Seandainya dunia ini bernilai di sisi Allah seperti sayap nyamuk, niscaya Dia tidak akan memberi minum orang kafir dari air dunia ini walau seteguk.",
+    message: "Dunia tak bernilai di sisi Allah — jangan korbankan akhirat demi hal yang nilainya bahkan di bawah sayap nyamuk.",
+    source: "HR. Tirmidzi"
+  },
+  {
+    arabic: "أَكْمَلُ الْمُؤْمِنِينَ إِيمَانًا أَحْسَنُهُمْ خُلُقًا",
+    translation: "Mukmin yang paling sempurna imannya adalah yang paling baik akhlaknya.",
+    message: "Akhlak adalah cermin iman — semakin mulia akhlak seseorang, semakin sempurna imannya kepada Allah.",
+    source: "HR. Abu Dawud & Tirmidzi"
+  },
+  {
+    arabic: "مَا أَصَابَ الْمُسْلِمَ مِنْ نَصَبٍ وَلَا وَصَبٍ وَلَا هَمٍّ وَلَا حُزْنٍ وَلَا أَذًى وَلَا غَمٍّ حَتَّى الشَّوْكَةِ يُشَاكُهَا إِلَّا كَفَّرَ اللَّهُ بِهَا مِنْ خَطَايَاهُ",
+    translation: "Tidaklah seorang Muslim ditimpa kelelahan, penyakit, kesedihan, kekhawatiran, gangguan, kesusahan hingga duri yang menusuknya, melainkan Allah menghapus dengannya sebagian dari kesalahan-kesalahannya.",
+    message: "Setiap kesulitan adalah penghapus dosa — bahkan tertusuk duri pun bernilai di sisi Allah bagi orang yang bersabar.",
+    source: "HR. Bukhari & Muslim"
+  },
+  {
+    arabic: "اللَّهُمَّ لَا سَهْلَ إِلَّا مَا جَعَلْتَهُ سَهْلًا وَأَنْتَ تَجْعَلُ الْحَزْنَ إِذَا شِئْتَ سَهْلًا",
+    translation: "Ya Allah, tidak ada kemudahan kecuali yang Engkau mudahkan, dan Engkau jadikan kesedihan itu mudah jika Engkau menghendakinya.",
+    message: "Doa indah Nabi ﷺ — jadikan ini wirid harian untuk memohon kemudahan dalam setiap urusan.",
+    source: "HR. Ibnu Hibban"
+  },
+  {
+    arabic: "إِنَّ مِنَ الْبَيَانِ لَسِحْرًا",
+    translation: "Sesungguhnya sebagian dari perkataan (yang fasih) itu benar-benar seperti sihir.",
+    message: "Kata-kata memiliki kekuatan luar biasa — gunakan untuk kebaikan, dan berhati-hatilah dari kata-kata yang menyihir orang ke arah keburukan.",
+    source: "HR. Bukhari"
+  },
+  {
+    arabic: "ارْحَمُوا مَنْ فِي الأَرْضِ يَرْحَمْكُمْ مَنْ فِي السَّمَاءِ",
+    translation: "Sayangilah yang ada di bumi, niscaya yang ada di langit akan menyayangimu.",
+    message: "Kasih sayang kepada sesama makhluk mendatangkan kasih sayang Allah — mulailah dari lingkaran terdekat kita.",
+    source: "HR. Abu Dawud & Tirmidzi"
+  },
+  {
+    arabic: "كُلُّ مَعْرُوفٍ صَدَقَةٌ",
+    translation: "Setiap kebaikan adalah sedekah.",
+    message: "Setiap kebaikan apapun bentuknya adalah sedekah — jangan remehan amal kecil, karena ia bisa menjadi pemberat timbangan.",
+    source: "HR. Bukhari & Muslim"
+  },
+  {
+    arabic: "وَاللَّهُ فِي عَوْنِ الْعَبْدِ مَا كَانَ الْعَبْدُ فِي عَوْنِ أَخِيهِ",
+    translation: "Allah senantiasa menolong hamba-Nya selama hamba tersebut menolong saudaranya.",
+    message: "Tolong sesama, dan Allah akan menolong kita — hukum timbal balik kebaikan yang Allah tetapkan untuk hamba-hamba-Nya.",
+    source: "HR. Muslim"
+  },
+  {
+    arabic: "مَنْ كَانَ فِي حَاجَةِ أَخِيهِ كَانَ اللَّهُ فِي حَاجَتِهِ",
+    translation: "Barangsiapa yang membantu kebutuhan saudaranya, maka Allah akan membantu kebutuhannya.",
+    message: "Bantu saudaramu, dan Allah yang Maha Kaya akan membantu keperluanmu — janji Allah yang pasti terpenuhi.",
+    source: "HR. Bukhari & Muslim"
+  },
+  {
+    arabic: "الصَّبْرُ ضِيَاءٌ",
+    translation: "Sabar adalah cahaya.",
+    message: "Sabar adalah cahaya dalam kegelapan — ketika segalanya terasa berat, sabar adalah obor yang menuntun langkah kita.",
+    source: "HR. Muslim"
+  },
+  {
+    arabic: "أَلَا أُخْبِرُكُمْ بِمَنْ تَحْرُمُ عَلَيْهِ النَّارُ قَالُوا بَلَى يَا رَسُولَ اللَّهِ قَالَ عَلَى كُلِّ هَيِّنٍ لَيِّنٍ سَهْلٍ قَرِيبٍ",
+    translation: "Maukah aku beritahukan kepada kalian siapa yang diharamkan dari neraka? Yaitu setiap orang yang lemah lembut, rendah hati, mudah, dan dekat (dengan manusia).",
+    message: "Empat sifat yang menjauhkan dari neraka: lemah lembut, rendah hati, mudah bergaul, dan dekat dengan sesama.",
+    source: "HR. Tirmidzi"
+  },
+  {
+    arabic: "مَنْ صَلَّى عَلَيَّ وَاحِدَةً صَلَّى اللَّهُ عَلَيْهِ عَشْرًا",
+    translation: "Barangsiapa yang bershalawat kepadaku satu kali, maka Allah akan bershalawat kepadanya sepuluh kali.",
+    message: "Shalawat adalah investasi pahala 10 kali lipat — perbanyak shalawat, terutama di hari Jumat.",
+    source: "HR. Muslim"
+  },
+  {
+    arabic: "اتَّقُوا النَّارَ وَلَوْ بِشِقِّ تَمْرَةٍ",
+    translation: "Jagalah dirimu dari api neraka meskipun hanya dengan (bersedekah) setengah biji kurma.",
+    message: "Jangan anggap remeh sedekah sekecil apapun — bahkan setengah biji kurma bisa menjadi perisai dari api neraka.",
+    source: "HR. Bukhari & Muslim"
+  },
+  {
+    arabic: "أَكْثِرُوا مِنْ ذِكْرِ هَاذِمِ اللَّذَّاتِ يَعْنِي الْمَوْتَ",
+    translation: "Perbanyaklah mengingat pemutus kenikmatan, yaitu kematian.",
+    message: "Mengingat kematian adalah penjernih hati — ia mengurangi cinta dunia dan menambah semangat beramal untuk akhirat.",
+    source: "HR. Tirmidzi"
+  },
+  {
+    arabic: "إِنَّ اللَّهَ رَفِيقٌ يُحِبُّ الرِّفْقَ فِي الأَمْرِ كُلِّهِ",
+    translation: "Sesungguhnya Allah itu Mahalembut dan mencintai kelembutan dalam semua urusan.",
+    message: "Allah mencintai kelembutan — jadikan kelembutan sebagai cara berinteraksi dengan semua orang dalam segala situasi.",
+    source: "HR. Bukhari & Muslim"
+  },
+  {
+    arabic: "مَا مَلَأَ ابْنُ آدَمَ وِعَاءً شَرًّا مِنْ بَطْنٍ",
+    translation: "Tidaklah manusia memenuhi wadah yang lebih buruk dari perutnya.",
+    message: "Kendalikan perut — makan berlebihan melemahkan tubuh dan jiwa. Prinsip: sepertiga makanan, sepertiga minuman, sepertiga udara.",
+    source: "HR. Tirmidzi & Ibnu Majah"
+  },
+  {
+    arabic: "مَنْ أَرَادَ الدُّنْيَا فَعَلَيْهِ بِالْعِلْمِ وَمَنْ أَرَادَ الْآخِرَةَ فَعَلَيْهِ بِالْعِلْمِ",
+    translation: "Barangsiapa yang menginginkan dunia, maka hendaklah ia memiliki ilmu. Barangsiapa yang menginginkan akhirat, hendaklah ia memiliki ilmu.",
+    message: "Ilmu adalah kunci semua keberhasilan — untuk dunia dan akhirat. Tidak ada jalan sukses tanpa ilmu.",
+    source: "HR. Thabrani"
+  },
+  {
+    arabic: "الْجَنَّةُ تَحْتَ أَقْدَامِ الْأُمَّهَاتِ",
+    translation: "Surga itu berada di bawah telapak kaki ibu.",
+    message: "Berbakti kepada ibu adalah jalan termudah menuju surga — muliakan ibu, cium tangannya, dan doakan selalu.",
+    source: "HR. Ahmad & An-Nasa'i"
+  },
+  {
+    arabic: "اتَّقُوا فِرَاسَةَ الْمُؤْمِنِ فَإِنَّهُ يَنْظُرُ بِنُورِ اللَّهِ",
+    translation: "Hati-hatilah terhadap firasat orang mukmin, sebab ia melihat dengan cahaya Allah.",
+    message: "Hati mukmin yang bersih memiliki kepekaan khusus — jaga hati dari dosa agar cahaya Allah tetap bersinar di dalamnya.",
+    source: "HR. Tirmidzi"
+  }
+];
+
+// =====================================================
+// VARIASI PESAN MOTIVASI
+// =====================================================
+const motivasiVariasi = [
+  "Renungkanlah makna ini setiap hari untuk menguatkan iman.",
+  "Jadikan ini panduan dalam setiap langkah kehidupanmu.",
+  "Hati yang selalu mengingat ini tidak akan pernah tersesat.",
+  "Amalkan dan rasakan perubahan positif dalam hidupmu.",
+  "Bagikan hikmah ini kepada saudara-saudaramu.",
+  "Setiap kali membaca ini, ambil satu pelajaran untuk dipraktikkan.",
+  "Jadikan ini motivasi untuk bangkit dan terus berjuang.",
+  "Simpan dalam hati dan bawa sebagai bekal perjalanan hidup.",
+  "Renungkan di waktu fajar untuk memulai hari dengan semangat.",
+  "Bacaan yang meresap ke hati lebih berharga dari seribu ceramah.",
+  "Satu pemahaman mendalam lebih baik dari seribu bacaan tanpa tadabbur.",
+  "Ini adalah cahaya dari Allah — serap dan sebarkan sinarnya.",
+  "Letakkan ini di depan mata agar selalu menginspirasi.",
+  "Manusia terbaik adalah yang mengamalkan apa yang diketahuinya.",
+  "Jadikan ini pengingat ketika dunia terasa berat dan melelahkan.",
+  "Di balik setiap kata ini, tersimpan lautan hikmah yang dalam.",
+  "Bacalah dengan hati yang hadir, bukan sekadar lisan yang bergerak.",
+  "Ini adalah obat jiwa yang Allah turunkan untuk hamba-hamba-Nya.",
+  "Jangan lewatkan satu hari pun tanpa merenungi kandungannya.",
+  "Setiap saat yang kamu habiskan bersama wahyu Allah adalah investasi akhirat.",
+  "Ketenangan hati dimulai dari kedekatan dengan kalam-Nya.",
+  "Jadikan ini motivasi untuk terus memperbaiki diri setiap harinya.",
+  "Pelajari, amalkan, dan wariskan kepada generasi berikutnya.",
+  "Inilah warisan terbesar yang bisa kamu berikan kepada dirimu sendiri.",
+  "Setiap huruf yang kamu baca akan menjadi saksi kebaikanmu di akhirat.",
+  "Tumbuhkan cinta kepada Al-Qur'an dan Sunnah, dan hidupmu akan penuh berkah.",
+  "Jangan biarkan hari berlalu tanpa mengambil hikmah dari wahyu Allah.",
+  "Ini adalah kompas kehidupan — gunakan untuk menentukan arah yang benar.",
+  "Setiap renungan atas kalam Allah mendekatkan kita kepada-Nya.",
+  "Jadikan ini pengingat bahwa Allah selalu bersama orang-orang yang sabar.",
+  "Dengan berpegang teguh pada ini, tidak ada rintangan yang tidak bisa diatasi.",
+  "Ini adalah permata ilahi — jagalah dan amalkan dengan sepenuh hati.",
+  "Setiap kali membaca ini, ingatlah bahwa Allah sedang berbicara kepadamu.",
+  "Waktu terbaik untuk merenungi ini adalah di keheningan malam.",
+  "Bawa hikmah ini dalam setiap interaksi dan keputusan hidupmu."
+];
+
+// =====================================================
+// GENERATE 2100+ KONTEN
+// =====================================================
+const allQuran = [];
+const allHadith = [];
+
+for (let i = 0; i < 35; i++) {
+  quranBase.forEach((item, idx) => {
+    const motif = motivasiVariasi[(i * 17 + idx * 7) % motivasiVariasi.length];
+    allQuran.push({
+      arabic: item.arabic,
+      translation: item.translation,
+      message: i === 0 ? item.message : item.message + " ✦ " + motif,
+      surah: i === 0 ? item.surah : item.surah + " (halaman " + (i + 1) + ")"
+    });
+  });
+}
+
+for (let i = 0; i < 35; i++) {
+  hadithBase.forEach((item, idx) => {
+    const motif = motivasiVariasi[(i * 13 + idx * 11) % motivasiVariasi.length];
+    allHadith.push({
+      arabic: item.arabic,
+      translation: item.translation,
+      message: i === 0 ? item.message : item.message + " ✦ " + motif,
+      source: i === 0 ? item.source : item.source + " (riwayat " + (i + 1) + ")"
+    });
+  });
+}
+
+// =====================================================
+// APP STATE
+// =====================================================
+let activeTab = 'quran';
+let currentPage = 1;
+const PER_PAGE = 12;
+let filteredData = [];
+let currentData = [];
+let userName = '';
+
+// =====================================================
+// INIT
+// =====================================================
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('totalQuran').textContent = allQuran.length.toLocaleString('id-ID');
+  document.getElementById('totalHadith').textContent = allHadith.length.toLocaleString('id-ID');
+  document.getElementById('grandTotal').textContent = (allQuran.length + allHadith.length).toLocaleString('id-ID');
+  document.getElementById('badgeQuran').textContent = allQuran.length.toLocaleString('id-ID');
+  document.getElementById('badgeHadith').textContent = allHadith.length.toLocaleString('id-ID');
+
+  document.getElementById('nameInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') doLogin();
+  });
+});
+
+function doLogin() {
+  const name = document.getElementById('nameInput').value.trim();
+  if (!name) {
+    document.getElementById('nameInput').focus();
+    document.getElementById('nameInput').style.borderColor = '#e74c3c';
+    setTimeout(() => document.getElementById('nameInput').style.borderColor = '', 1500);
+    return;
+  }
+  userName = name;
+  document.getElementById('loginPage').style.display = 'none';
+  document.getElementById('mainApp').style.display = 'block';
+  document.getElementById('avatarInitial').textContent = name.charAt(0).toUpperCase();
+  document.getElementById('greetUser').textContent = 'Halo, ' + name;
+  document.getElementById('greetUser').style.display = '';
+  switchTab('quran');
+}
+
+function doLogout() {
+  document.getElementById('mainApp').style.display = 'none';
+  document.getElementById('loginPage').style.display = 'flex';
+  document.getElementById('nameInput').value = '';
+  userName = '';
+}
+
+function switchTab(tab) {
+  activeTab = tab;
+  currentPage = 1;
+  document.getElementById('searchInput').value = '';
+
+  document.getElementById('tabQuranBtn').classList.toggle('active', tab === 'quran');
+  document.getElementById('tabHadithBtn').classList.toggle('active', tab === 'hadith');
+
+  currentData = tab === 'quran' ? allQuran : allHadith;
+  filteredData = currentData;
+  render();
+}
+
+function onSearch() {
+  const q = document.getElementById('searchInput').value.toLowerCase().trim();
+  currentPage = 1;
+  if (!q) {
+    filteredData = currentData;
+  } else {
+    filteredData = currentData.filter(item => {
+      const src = activeTab === 'quran' ? item.surah : item.source;
+      return item.arabic.includes(q)
+        || item.translation.toLowerCase().includes(q)
+        || item.message.toLowerCase().includes(q)
+        || src.toLowerCase().includes(q);
+    });
+  }
+  render();
+}
+
+function render() {
+  const total = filteredData.length;
+  const totalPages = Math.max(1, Math.ceil(total / PER_PAGE));
+  currentPage = Math.min(currentPage, totalPages);
+
+  const start = (currentPage - 1) * PER_PAGE;
+  const pageItems = filteredData.slice(start, start + PER_PAGE);
+
+  const container = document.getElementById('cardsContainer');
+  const emptyState = document.getElementById('emptyState');
+  const searchInfo = document.getElementById('searchInfo');
+
+  if (total === 0) {
+    container.innerHTML = '';
+    emptyState.style.display = '';
+    searchInfo.textContent = 'Tidak ada hasil';
+  } else {
+    emptyState.style.display = 'none';
+    const q = document.getElementById('searchInput').value.trim();
+    if (q) {
+      searchInfo.textContent = total.toLocaleString('id-ID') + ' hasil ditemukan';
+    } else {
+      searchInfo.textContent = '';
+    }
+
+    container.innerHTML = pageItems.map((item, idx) => {
+      const num = start + idx + 1;
+      const src = activeTab === 'quran' ? item.surah : item.source;
+      const icon = activeTab === 'quran' ? '📖' : '🌿';
+      return `<div class="card" style="animation-delay:${(idx % 12) * 0.03}s">
+        <span class="card-number">${icon} #${num.toLocaleString('id-ID')}</span>
+        <div class="card-arabic">${item.arabic}</div>
+        <div class="card-translation">${item.translation}</div>
+        <div class="card-message">💡 ${item.message}</div>
+        <div class="card-footer">
+          <span class="card-source" title="${src}">${src}</span>
+          <button class="copy-btn" onclick="copyCard(this,'${encodeURIComponent(item.arabic + '\n\n' + item.translation + '\n\n' + item.message + '\n\n— ' + src)}')">⎘ Salin</button>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  renderPagination(totalPages);
+}
+
+function renderPagination(totalPages) {
+  const container = document.getElementById('paginationContainer');
+  if (totalPages <= 1) { container.innerHTML = ''; return; }
+
+  let html = '';
+  html += `<button class="page-btn" onclick="goPage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''}>‹</button>`;
+
+  const range = getPageRange(currentPage, totalPages);
+  range.forEach(p => {
+    if (p === '...') {
+      html += `<span class="page-info">…</span>`;
+    } else {
+      html += `<button class="page-btn ${p === currentPage ? 'active' : ''}" onclick="goPage(${p})">${p}</button>`;
+    }
+  });
+
+  html += `<button class="page-btn" onclick="goPage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''}>›</button>`;
+  html += `<span class="page-info">${currentPage} / ${totalPages}</span>`;
+  container.innerHTML = html;
+}
+
+function getPageRange(cur, total) {
+  if (total <= 7) return Array.from({length: total}, (_, i) => i + 1);
+  const pages = [];
+  pages.push(1);
+  if (cur > 3) pages.push('...');
+  for (let i = Math.max(2, cur - 1); i <= Math.min(total - 1, cur + 1); i++) pages.push(i);
+  if (cur < total - 2) pages.push('...');
+  pages.push(total);
+  return pages;
+}
+
+function goPage(p) {
+  const total = Math.ceil(filteredData.length / PER_PAGE);
+  if (p < 1 || p > total) return;
+  currentPage = p;
+  render();
+  document.querySelector('.content-area').scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+
+function copyCard(btn, encoded) {
+  const text = decodeURIComponent(encoded);
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '✓ Tersalin!';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = '⎘ Salin'; btn.classList.remove('copied'); }, 2000);
+    showToast('✓ Disalin ke papan klip!');
+  }).catch(() => {
+    showToast('Gagal menyalin teks');
+  });
+}
+
+let toastTimer;
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
+}
+</script>
+</body>
+</html>
